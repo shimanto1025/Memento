@@ -1,0 +1,354 @@
+/* ============================================================
+ * Memento — Stage 3 Export dialog (PDF / standalone HTML)
+ * Shared by reader.html and editor.html. Prefix: exd-
+ * ============================================================ */
+
+.exd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(34, 23, 12, 0.58);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: exdFade 0.22s ease both;
+}
+@keyframes exdFade { from { opacity: 0; } to { opacity: 1; } }
+
+.exd-dialog {
+  width: min(600px, 100%);
+  max-height: min(92vh, 880px);
+  overflow-y: auto;
+  background: linear-gradient(180deg, #fffdf7, #fdf6ea);
+  color: #3d2c18;
+  border: 1px solid #ecdcbf;
+  border-radius: 26px;
+  box-shadow: 0 50px 110px -30px rgba(15, 8, 2, 0.85);
+  animation: exdPop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+@keyframes exdPop { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+.exd-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 24px 26px 16px;
+  background: linear-gradient(180deg, #fffdf7 78%, rgba(255, 253, 247, 0));
+}
+.exd-head-icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: #fff6ee;
+  background: linear-gradient(160deg, #d27c54, #b85a34);
+  box-shadow: 0 12px 24px -10px rgba(184, 90, 52, 0.8);
+}
+.exd-head-icon svg { width: 23px; height: 23px; }
+.exd-head-text { flex: 1 1 auto; min-width: 0; }
+.exd-title { font-family: "Fraunces", Georgia, serif; font-size: 23px; font-weight: 700; margin: 1px 0 3px; }
+.exd-subtitle { font-size: 13px; font-weight: 600; color: #93805f; line-height: 1.5; }
+.exd-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #e4d3b4;
+  background: #fffdf8;
+  color: #7a6242;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.exd-close svg { width: 16px; height: 16px; }
+.exd-close:hover { background: #f6e8d1; transform: rotate(90deg); }
+
+.exd-body { padding: 4px 26px 8px; }
+.exd-field { margin-bottom: 18px; }
+.exd-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a48a63;
+  margin: 0 0 9px;
+}
+
+/* Format cards */
+.exd-formats { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.exd-format {
+  position: relative;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 14px;
+  border-radius: 17px;
+  border: 2px solid #e8d8ba;
+  background: #fffdf8;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.exd-format:hover { transform: translateY(-2px); border-color: #d3b585; box-shadow: 0 12px 24px -16px rgba(90, 60, 25, 0.5); }
+.exd-format input { position: absolute; opacity: 0; pointer-events: none; }
+.exd-format-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #f6ead6;
+  color: #9c5a26;
+}
+.exd-format-icon svg { width: 20px; height: 20px; }
+.exd-format-name { display: block; font-size: 14.5px; font-weight: 900; color: #4a3826; }
+.exd-format-desc { display: block; font-size: 11.5px; font-weight: 700; color: #a08a68; margin-top: 2px; line-height: 1.35; }
+.exd-format.is-active { border-color: #c96f45; background: #fdf1e7; box-shadow: 0 12px 26px -16px rgba(191, 96, 58, 0.75); }
+.exd-format.is-active .exd-format-icon { background: linear-gradient(160deg, #d27c54, #b85a34); color: #fff; }
+.exd-format.is-active::after {
+  content: "";
+  position: absolute;
+  top: 9px; right: 9px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #c96f45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat;
+}
+
+/* Segmented radio rows */
+.exd-segment { display: flex; flex-wrap: wrap; gap: 8px; }
+.exd-radio-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1.8px solid #e3d1b1;
+  background: #fffdf8;
+  font-size: 13px;
+  font-weight: 800;
+  color: #6f5a3c;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.exd-radio-pill input { position: absolute; opacity: 0; pointer-events: none; }
+.exd-radio-pill:hover { border-color: #cfa974; }
+.exd-radio-pill.is-active { background: #4a3826; border-color: #4a3826; color: #fbeeda; }
+.exd-radio-pill.is-active .exd-radio-dot { border-color: #f0c896; background: #f0c896; box-shadow: inset 0 0 0 3px #4a3826; }
+.exd-radio-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #c8b18b; flex: none; transition: all 0.15s ease; }
+
+.exd-range-row {
+  display: none;
+  margin-top: 10px;
+  align-items: center;
+  gap: 10px;
+}
+.exd-range-row.is-visible { display: flex; }
+.exd-range-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1.8px solid #e0cda9;
+  background: #fffef9;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #4a3826;
+}
+.exd-range-input:focus { outline: none; border-color: #c96f45; box-shadow: 0 0 0 3px rgba(201, 111, 69, 0.18); }
+.exd-range-hint { flex: none; font-size: 11.5px; font-weight: 700; color: #a9926c; }
+.exd-range-error { display: none; margin-top: 8px; font-size: 12.5px; font-weight: 800; color: #c0392b; }
+.exd-range-error.is-visible { display: block; }
+
+.exd-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.exd-select-wrap { position: relative; }
+.exd-select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 11px 38px 11px 14px;
+  border-radius: 13px;
+  border: 1.8px solid #e0cda9;
+  background: #fffef9;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #4a3826;
+  cursor: pointer;
+}
+.exd-select:focus { outline: none; border-color: #c96f45; box-shadow: 0 0 0 3px rgba(201, 111, 69, 0.18); }
+.exd-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 15px; top: 50%;
+  width: 8px; height: 8px;
+  border-right: 2.2px solid #9c7c50;
+  border-bottom: 2.2px solid #9c7c50;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.exd-select:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.exd-check-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 15px;
+  border-radius: 14px;
+  background: #f7eedd;
+  border: 1.5px solid #ecdcbf;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #5c4a37;
+}
+.exd-check-row input { width: 18px; height: 18px; accent-color: #c96f45; flex: none; cursor: pointer; }
+.exd-check-row .exd-check-note { display: block; font-size: 11.5px; font-weight: 700; color: #a08a68; margin-top: 1px; }
+
+.exd-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #eef5ec;
+  border: 1.5px solid #cfe2c8;
+  color: #44613c;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+.exd-note svg { width: 17px; height: 17px; flex: none; margin-top: 1px; }
+.exd-note.is-html { background: #eaf2fb; border-color: #c8ddf2; color: #35547a; }
+
+/* Progress */
+.exd-progress { display: none; margin: 4px 0 16px; }
+.exd-progress.is-visible { display: block; }
+.exd-progress-label { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; font-weight: 800; color: #7a6242; margin-bottom: 8px; }
+.exd-progress-track { height: 10px; border-radius: 999px; background: #ecddc2; overflow: hidden; }
+.exd-progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d27c54, #e0a458);
+  transition: width 0.25s ease;
+}
+.exd-progress.is-indeterminate .exd-progress-bar {
+  width: 38% !important;
+  animation: exdIndet 1.1s ease-in-out infinite;
+}
+@keyframes exdIndet {
+  0% { margin-left: -40%; }
+  100% { margin-left: 102%; }
+}
+
+.exd-alert {
+  display: none;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fdece9;
+  border: 1.5px solid #f3c6bd;
+  color: #92331f;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+.exd-alert.is-visible { display: flex; }
+.exd-alert svg { width: 17px; height: 17px; flex: none; margin-top: 1px; }
+.exd-alert ul { margin: 6px 0 0; padding-left: 18px; }
+
+.exd-success {
+  display: none;
+  text-align: center;
+  padding: 18px 10px 6px;
+}
+.exd-success.is-visible { display: block; animation: exdPop 0.35s ease both; }
+.exd-success-mark {
+  width: 62px; height: 62px; margin: 0 auto 14px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: linear-gradient(160deg, #7fbf7b, #4e9a51);
+  box-shadow: 0 16px 32px -12px rgba(60, 130, 60, 0.8);
+}
+.exd-success-mark svg { width: 30px; height: 30px; color: #fff; }
+.exd-success h3 { font-family: "Fraunces", Georgia, serif; font-size: 21px; margin: 0 0 6px; }
+.exd-success p { margin: 0; font-size: 13px; font-weight: 700; color: #8a7656; line-height: 1.6; word-break: break-word; }
+
+.exd-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 26px 24px;
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(0deg, #fdf6ea 82%, rgba(253, 246, 234, 0));
+}
+.exd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  border: 1.8px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.exd-btn svg { width: 16px; height: 16px; }
+.exd-btn:focus-visible { outline: 3px solid rgba(201, 111, 69, 0.4); outline-offset: 2px; }
+.exd-btn-ghost { background: #fffdf8; border-color: #ddc9a8; color: #6b5236; }
+.exd-btn-ghost:hover { background: #f7ecd9; transform: translateY(-1px); }
+.exd-btn-primary {
+  color: #fff6ee;
+  background: linear-gradient(180deg, #d27c54, #bd5e38);
+  box-shadow: 0 14px 28px -12px rgba(189, 94, 56, 0.9);
+  min-width: 168px;
+}
+.exd-btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 18px 34px -12px rgba(189, 94, 56, 1); }
+.exd-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+.exd-spinner {
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  border: 2.2px solid rgba(255, 246, 238, 0.4);
+  border-top-color: #fff6ee;
+  animation: exdSpin 0.7s linear infinite;
+  flex: none;
+}
+@keyframes exdSpin { to { transform: rotate(360deg); } }
+
+@media (max-width: 560px) {
+  .exd-overlay { padding: 10px; align-items: flex-end; }
+  .exd-dialog { border-radius: 22px 22px 0 0; max-height: 94vh; }
+  .exd-head { padding: 20px 18px 14px; }
+  .exd-body { padding: 2px 18px 6px; }
+  .exd-foot { padding: 12px 18px 20px; }
+  .exd-formats { grid-template-columns: 1fr; }
+  .exd-grid-2 { grid-template-columns: 1fr; }
+  .exd-btn-primary { flex: 1 1 auto; }
+  .exd-range-row { flex-wrap: wrap; }
+  .exd-range-hint { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exd-overlay, .exd-dialog, .exd-success.is-visible, .exd-progress.is-indeterminate .exd-progress-bar { animation: none !important; }
+}

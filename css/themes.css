@@ -1,0 +1,287 @@
+/* ============================================================
+ * Memento — visual themes: Vintage, Minimalist, Pastel
+ * Every themed surface reads the tokens below. The themes also
+ * restyle the paper, the desk behind it, covers and photo frames.
+ * ============================================================ */
+
+/* ---------------- Vintage ---------------- */
+[data-theme="vintage"] {
+  --t-paper: #f1e0b6;
+  --t-paper-2: #e4cb97;
+  --t-ink: #48331c;
+  --t-ink-soft: #7c6038;
+  --t-accent: #9c5a26;
+  --t-accent-2: #c08a3e;
+  --t-accent-soft: rgba(156, 90, 38, 0.15);
+  --t-frame: #fbf2de;
+  --t-radius: 7px;
+  --t-faint: rgba(72, 51, 28, 0.45);
+  --t-font-title: "Special Elite", "Fraunces", Georgia, serif;
+  --t-font-body: "Special Elite", "Nunito", "Courier New", monospace;
+  --t-cover-ink: #48331c;
+  --desk-1: #e7d8b8;
+  --desk-2: #d6bf94;
+  --desk-glow: rgba(156, 110, 50, 0.16);
+}
+
+/* ---------------- Minimalist ---------------- */
+[data-theme="minimal"] {
+  --t-paper: #fdfdfc;
+  --t-paper-2: #f0f0ec;
+  --t-ink: #202124;
+  --t-ink-soft: #6b7280;
+  --t-accent: #1f2937;
+  --t-accent-2: #9aa0a6;
+  --t-accent-soft: rgba(31, 41, 55, 0.07);
+  --t-frame: #ffffff;
+  --t-radius: 4px;
+  --t-faint: rgba(32, 33, 36, 0.38);
+  --t-font-title: "Inter", "Segoe UI", system-ui, sans-serif;
+  --t-font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --t-cover-ink: #1f2937;
+  --desk-1: #ededeb;
+  --desk-2: #dcdcd7;
+  --desk-glow: rgba(80, 80, 80, 0.08);
+}
+
+/* ---------------- Pastel ---------------- */
+[data-theme="pastel"] {
+  --t-paper: #fff8fc;
+  --t-paper-2: #e8f3ff;
+  --t-ink: #604d6b;
+  --t-ink-soft: #94809e;
+  --t-accent: #e279aa;
+  --t-accent-2: #7fb2e5;
+  --t-accent-soft: rgba(226, 121, 170, 0.16);
+  --t-frame: #ffffff;
+  --t-radius: 22px;
+  --t-faint: rgba(96, 77, 107, 0.42);
+  --t-font-title: "Quicksand", "Nunito", "Segoe UI", sans-serif;
+  --t-font-body: "Quicksand", "Nunito", "Segoe UI", sans-serif;
+  --t-cover-ink: #8a4b6d;
+  --desk-1: #f4e9f7;
+  --desk-2: #e2eefb;
+  --desk-glow: rgba(196, 150, 220, 0.18);
+}
+
+/* ============================================================
+ * The editor "desk" behind the paper
+ * ============================================================ */
+.editor-body[data-theme="vintage"] .canvas-scroll,
+.canvas-scroll[data-theme="vintage"] {
+  background:
+    radial-gradient(1100px 700px at 50% -10%, var(--desk-glow), transparent 60%),
+    repeating-linear-gradient(92deg, rgba(120, 84, 40, 0.035) 0 2px, transparent 2px 7px),
+    linear-gradient(160deg, var(--desk-1), var(--desk-2));
+}
+.editor-body[data-theme="minimal"] .canvas-scroll,
+.canvas-scroll[data-theme="minimal"] {
+  background:
+    radial-gradient(1000px 600px at 50% -10%, var(--desk-glow), transparent 60%),
+    linear-gradient(160deg, var(--desk-1), var(--desk-2));
+}
+.editor-body[data-theme="pastel"] .canvas-scroll,
+.canvas-scroll[data-theme="pastel"] {
+  background:
+    radial-gradient(700px 500px at 12% 8%, rgba(255, 205, 228, 0.5), transparent 60%),
+    radial-gradient(760px 520px at 88% 92%, rgba(197, 226, 255, 0.55), transparent 60%),
+    radial-gradient(600px 420px at 85% 10%, rgba(226, 214, 255, 0.45), transparent 60%),
+    linear-gradient(160deg, var(--desk-1), var(--desk-2));
+}
+
+/* ============================================================
+ * The scrapbook page ("paper")
+ * ============================================================ */
+.paper {
+  font-family: var(--t-font-body);
+  color: var(--t-ink);
+  background: var(--t-paper);
+  border-radius: var(--t-radius);
+}
+
+/* Vintage paper: aged stains, vignette and film grain */
+.paper[data-theme="vintage"] {
+  border: 1px solid rgba(96, 64, 26, 0.4);
+  background-image:
+    radial-gradient(ellipse at 16% 10%, rgba(122, 82, 32, 0.13), transparent 52%),
+    radial-gradient(ellipse at 86% 90%, rgba(110, 72, 26, 0.16), transparent 55%),
+    radial-gradient(circle at 72% 18%, rgba(255, 250, 234, 0.55), transparent 42%),
+    radial-gradient(circle at 30% 82%, rgba(150, 104, 44, 0.10), transparent 45%);
+  box-shadow:
+    inset 0 0 70px rgba(120, 78, 28, 0.16),
+    0 2px 5px rgba(66, 42, 16, 0.18),
+    0 30px 60px -20px rgba(66, 42, 16, 0.5);
+}
+.paper[data-theme="vintage"] .paper-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Minimal paper: a clean sheet with a precise hairline */
+.paper[data-theme="minimal"] {
+  border: 1px solid #e6e6e1;
+  box-shadow:
+    0 1px 2px rgba(15, 15, 15, 0.05),
+    0 34px 64px -34px rgba(20, 20, 20, 0.4);
+}
+.paper[data-theme="minimal"] .paper-rule {
+  position: absolute;
+  inset: 28px;
+  border: 1px solid #efefeb;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Pastel paper: soft wash of pastel blobs + pillowy shadow */
+.paper[data-theme="pastel"] {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background-image:
+    radial-gradient(420px 300px at 8% 0%, rgba(255, 214, 232, 0.65), transparent 62%),
+    radial-gradient(460px 340px at 100% 100%, rgba(201, 228, 255, 0.7), transparent 62%),
+    radial-gradient(380px 280px at 96% 4%, rgba(231, 220, 255, 0.6), transparent 60%),
+    radial-gradient(300px 240px at 4% 100%, rgba(214, 244, 226, 0.5), transparent 60%);
+  box-shadow:
+    0 2px 6px rgba(150, 100, 160, 0.10),
+    0 34px 70px -28px rgba(150, 100, 180, 0.45);
+}
+
+/* ============================================================
+ * Photo items — themed "printed photo" frames
+ * ============================================================ */
+.photo-item .photo-frame {
+  background: var(--t-frame);
+  border-radius: calc(var(--t-radius) + 2px);
+}
+
+.paper[data-theme="vintage"] .photo-item .photo-frame {
+  padding: 11px 11px 38px;
+  border: 1px solid rgba(96, 64, 26, 0.22);
+  box-shadow:
+    0 2px 4px rgba(66, 42, 16, 0.25),
+    0 16px 30px -12px rgba(66, 42, 16, 0.55);
+}
+.paper[data-theme="vintage"] .photo-item img {
+  filter: sepia(0.24) saturate(0.9) contrast(0.99) brightness(1.01);
+  border-radius: 2px;
+}
+
+.paper[data-theme="minimal"] .photo-item .photo-frame {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  box-shadow: 0 12px 28px -14px rgba(15, 15, 15, 0.45);
+}
+.paper[data-theme="minimal"] .photo-item img { border-radius: 0; }
+
+.paper[data-theme="pastel"] .photo-item .photo-frame {
+  padding: 9px 9px 12px;
+  border-radius: 20px;
+  box-shadow:
+    0 3px 8px rgba(190, 120, 160, 0.16),
+    0 18px 36px -14px rgba(150, 100, 180, 0.45);
+}
+.paper[data-theme="pastel"] .photo-item img { border-radius: 13px; }
+
+/* Selection color follows the active theme */
+.paper .scrap-item.is-selected {
+  outline: 2.5px dashed var(--t-accent);
+  outline-offset: 5px;
+}
+.paper[data-theme="minimal"] .scrap-item.is-selected { outline-style: solid; outline-width: 2px; outline-offset: 4px; }
+
+/* Empty-page drop hint follows theme ink */
+.page-empty-hint {
+  border: 2.5px dashed var(--t-faint);
+  color: var(--t-ink);
+  background: color-mix(in srgb, var(--t-paper) 55%, transparent);
+}
+.page-empty-hint .hint-icon { color: var(--t-accent); }
+.paper.is-drag-over .page-empty-hint {
+  border-color: var(--t-accent);
+  background: var(--t-accent-soft);
+  transform: scale(1.012);
+}
+.paper.is-drag-over { box-shadow: 0 0 0 4px var(--t-accent-soft), 0 30px 60px -20px rgba(66, 42, 16, 0.5); }
+
+/* ============================================================
+ * Themed cover surfaces (home cards + editor preview)
+ * ============================================================ */
+.cover-surface[data-theme="vintage"] {
+  background-color: var(--cover-color, #e3cfa3);
+  background-image:
+    radial-gradient(ellipse at 18% 12%, rgba(122, 82, 32, 0.16), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(110, 72, 26, 0.18), transparent 55%);
+}
+.cover-surface[data-theme="vintage"] .cover-title-text {
+  font-size: clamp(19px, 2.1vw, 27px);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 rgba(255, 246, 226, 0.5);
+}
+.cover-surface[data-theme="vintage"]::after {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1.5px dashed rgba(84, 56, 22, 0.45);
+  border-radius: 5px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-surface[data-theme="minimal"] {
+  background-color: var(--cover-color, #efeee9);
+}
+.cover-surface[data-theme="minimal"] .cover-title-text {
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.cover-surface[data-theme="minimal"]::after {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px solid rgba(31, 41, 55, 0.16);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-surface[data-theme="pastel"] {
+  background-color: var(--cover-color, #ffe3ef);
+  background-image:
+    radial-gradient(360px 240px at 10% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(380px 260px at 100% 100%, rgba(201, 228, 255, 0.55), transparent 60%);
+}
+.cover-surface[data-theme="pastel"] .cover-title-text {
+  font-size: clamp(21px, 2.3vw, 29px);
+  font-weight: 700;
+}
+.cover-surface[data-theme="pastel"]::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Page thumbnails in the left list borrow the album theme */
+.page-thumb[data-theme="vintage"] {
+  background: linear-gradient(150deg, #f0dfb6, #ddc28c);
+  color: #6e4c22;
+  border-color: rgba(96, 64, 26, 0.25);
+}
+.page-thumb[data-theme="minimal"] {
+  background: #f4f4f1;
+  color: #4b5563;
+  border-color: #e2e2dd;
+}
+.page-thumb[data-theme="pastel"] {
+  background: linear-gradient(150deg, #ffe6f1, #e2f1ff);
+  color: #a05f83;
+  border-color: rgba(226, 121, 170, 0.25);
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.homeTitle">Memento — A cozy home for your favorite memories</title>
+  <meta name="description" data-i18n-content="meta.homeDescription" content="Memento is a personal digital scrapbook. Collect photos, little notes and stickers into beautiful albums you can flip through like a real photo book." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Special+Elite&family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/i18n.css" />
+  <script src="js/i18n.js"></script>
+</head>
+<body class="home-body">
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="index.html" data-i18n-aria-label="nav.mementoHome" aria-label="Memento home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34">
+            <path d="M14 20.5c0-2.2 1.8-4 4-4 5.2 0 9 1.6 14 5.2 5-3.6 8.8-5.2 14-5.2 2.2 0 4 1.8 4 4V45c0 2.2-1.8 4-4 4-5.2 0-9-1.6-14-5.2-5 3.6-8.8 5.2-14 5.2-2.2 0-4-1.8-4-4z" fill="currentColor"/>
+            <path d="M32 21.7V43.8" stroke="#fff7ec" stroke-width="2" stroke-linecap="round"/>
+            <path d="M32 12.6c.9 2.1 2.3 3.5 4.4 4.4-2.1.9-3.5 2.3-4.4 4.4-.9-2.1-2.3-3.5-4.4-4.4 2.1-.9 3.5-2.3 4.4-4.4z" fill="#ffe3a8"/>
+          </svg>
+        </span>
+        <span class="brand-name">Memento</span>
+      </a>
+      <nav class="site-nav" data-i18n-aria-label="nav.mainNav" aria-label="Main navigation">
+        <a class="nav-link" href="#albums" data-i18n="nav.myAlbums">My Albums</a>
+        <span class="lang-switch">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
+          <select data-lang-select data-i18n-aria-label="common.language" aria-label="Language">
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+          </select>
+        </span>
+        <button class="btn btn-primary" id="navCreateBtn" type="button">
+          <span aria-hidden="true">＋</span> <span data-i18n="nav.newAlbum">New Album</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="spark">✦</span> <span data-i18n="home.eyebrow">Your personal digital scrapbook</span></p>
+        <h1 class="hero-title" data-i18n-html="home.heroTitleHtml">Collect the moments<br />that <em>feel like home.</em></h1>
+        <p class="hero-sub" data-i18n="home.heroSub">
+          Memento is a warm little place for your photos, tiny notes and favorite
+          treasures. Arrange them into handmade-style albums you'll want to open
+          again and again — no account needed, everything stays in your browser.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="heroCreateBtn" type="button" data-i18n="home.heroCreate">Create your first album</button>
+          <a class="btn btn-ghost btn-lg" href="#albums" data-i18n="home.browseAlbums">Browse my albums</a>
+        </div>
+        <ul class="hero-perks">
+          <li><span class="perk-dot">♥</span> <span data-i18n="home.perkPrivate">Private &amp; local by design</span></li>
+          <li><span class="perk-dot">✿</span> <span data-i18n="home.perkThemes">Three cozy themes</span></li>
+          <li><span class="perk-dot">✦</span> <span data-i18n="home.perkKeep">Yours to keep</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="false">
+        <div class="hero-ring"></div>
+
+        <figure class="polaroid polaroid-main float-a">
+          <div class="polaroid-photo">
+            <img
+              data-gen-prompt="Warm nostalgic flat lay of a vintage film camera, dried flowers, handwritten letters and scattered old photographs on a cream linen desk, soft golden window light, editorial film photography, gentle grain"
+              data-gen-size="landscape_4_3"
+              data-fallback
+              data-c1="#f3ddbd" data-c2="#d9a877"
+              data-i18n-alt="home.altCamera"
+              alt="Vintage scrapbook flat lay with a film camera and dried flowers" />
+          </div>
+          <figcaption class="polaroid-caption" data-i18n="home.polaroidCaption">our favorite days</figcaption>
+        </figure>
+
+        <figure class="polaroid polaroid-sub float-b">
+          <div class="polaroid-photo">
+            <img
+              data-gen-prompt="Candid 35mm film photograph of happy friends laughing together at a sunny summer picnic, warm golden tones, soft grain, joyful"
+              data-gen-size="portrait_4_3"
+              data-fallback
+              data-c1="#f7cf9d" data-c2="#d97f63"
+              data-i18n-alt="home.altPicnic"
+              alt="Friends laughing at a summer picnic" />
+          </div>
+        </figure>
+
+        <figure class="polaroid polaroid-tiny float-c">
+          <div class="polaroid-photo">
+            <img
+              data-gen-prompt="Cozy flat lay of a latte coffee cup, a handwritten postcard and dried daisies on a wooden table, soft morning light, film tones"
+              data-gen-size="portrait_4_3"
+              data-fallback
+              data-c1="#e8d3ae" data-c2="#b0895c"
+              data-i18n-alt="home.altCoffee"
+              alt="Coffee, a postcard and dried daisies on a table" />
+          </div>
+        </figure>
+
+        <span class="hero-sticker sticker-heart float-b">♥</span>
+        <span class="hero-sticker sticker-star float-a">✦</span>
+        <span class="hero-sticker sticker-flower float-c">✿</span>
+
+        <svg class="hero-doodle" viewBox="0 0 120 60" fill="none" aria-hidden="true">
+          <path d="M4 40 C 30 8, 60 8, 78 30 C 90 45, 108 44, 116 30"
+                stroke="#c4693f" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+          <path d="M108 22 l10 8 -12 4" stroke="#c4693f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ================= ALBUMS ================= -->
+    <section class="albums-section" id="albums">
+      <div class="section-head">
+        <div class="section-heading">
+          <h2 data-i18n="nav.myAlbums">My Albums</h2>
+          <p id="albumCountLabel" data-i18n="home.countLoading">Loading your little collection…</p>
+        </div>
+        <button class="btn btn-primary" id="sectionCreateBtn" type="button">
+          <span aria-hidden="true">＋</span> <span data-i18n="nav.newAlbum">New Album</span>
+        </button>
+      </div>
+
+      <div class="album-grid" id="albumGrid" aria-live="polite"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-illustration" aria-hidden="true">
+          <svg viewBox="0 0 220 180" width="230" height="188" fill="none">
+            <ellipse cx="110" cy="158" rx="86" ry="12" fill="#e6d5b8" opacity="0.7"/>
+            <rect x="38" y="40" width="118" height="104" rx="8" fill="#fbf3e2" stroke="#d9bf94" stroke-width="2.5" transform="rotate(-5 97 92)"/>
+            <rect x="58" y="30" width="124" height="110" rx="8" fill="#fffdf7" stroke="#d9bf94" stroke-width="2.5" transform="rotate(4 120 85)"/>
+            <rect x="72" y="48" width="52" height="44" rx="5" fill="#f3ddbd"/>
+            <circle cx="88" cy="63" r="6" fill="#e0a96d"/>
+            <path d="M76 88 L92 72 L104 84 L112 77 L122 88 Z" fill="#c98d5f" opacity="0.85"/>
+            <path d="M136 56 h30 M136 68 h30 M136 80 h20" stroke="#ddc9a6" stroke-width="4" stroke-linecap="round"/>
+            <path d="M110 108 c-6 -9 -22 -4 -22 7 c0 9 12 15 22 22 c10 -7 22 -13 22 -22 c0 -11 -16 -16 -22 -7z" fill="#d9704a"/>
+            <circle cx="176" cy="44" r="15" fill="#ffe3a8" stroke="#e3bd6b" stroke-width="2.5"/>
+            <path d="M176 36 v16 M168 44 h16" stroke="#c9962f" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M34 28 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#e586b2"/>
+            <path d="M190 110 l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4 -5.6 -5.6 -2.4 5.6 -2.4z" fill="#8fb8e8"/>
+          </svg>
+        </div>
+        <h3 data-i18n="home.emptyTitle">Your first album is waiting</h3>
+        <p data-i18n-html="home.emptyDescHtml">Turn a handful of favorite photos into a little world of your own —<br class="br-wide" /> give it a name, pick a mood, and start placing memories.</p>
+        <button class="btn btn-primary btn-lg" id="emptyCreateBtn" type="button" data-i18n="home.emptyCreate">✦ Create a New Album</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">Memento</span>
+      <p data-i18n="home.footerText">Made with care for your memories · Your albums are stored privately in this browser.</p>
+    </div>
+  </footer>
+
+  <!-- ================= CREATE ALBUM MODAL ================= -->
+  <div class="modal-overlay" id="createModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="createModalTitle">
+      <button class="modal-close" type="button" data-close-modal data-i18n-aria-label="common.close" aria-label="Close">×</button>
+      <h2 id="createModalTitle" data-i18n="home.createTitle">Create a new album</h2>
+      <p class="modal-sub" data-i18n="home.createSub">Every collection starts with a title, a feeling, and a few favorite photos.</p>
+
+      <form id="createForm" novalidate>
+        <label class="field" for="albumTitleInput">
+          <span data-i18n="home.fieldTitle">Album title</span>
+          <input id="albumTitleInput" name="title" type="text" maxlength="60"
+                 data-i18n-placeholder="home.titlePlaceholder"
+                 placeholder="e.g. Summer in Lisbon" autocomplete="off" />
+        </label>
+
+        <label class="field" for="albumDescInput">
+          <span><span data-i18n="home.fieldDesc">Short description</span> <em data-i18n="home.optional">optional</em></span>
+          <textarea id="albumDescInput" name="description" rows="2" maxlength="140"
+                    data-i18n-placeholder="home.descPlaceholder"
+                    placeholder="What will this album hold?"></textarea>
+        </label>
+
+        <div class="field">
+          <span data-i18n="home.chooseTheme">Choose a theme</span>
+          <div class="theme-picker" id="createThemePicker" role="radiogroup" data-i18n-aria-label="home.themeAria" aria-label="Album theme"></div>
+        </div>
+
+        <p class="form-error" id="createFormError" hidden data-i18n="home.titleRequired">Please give your album a title first.</p>
+
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close-modal data-i18n="common.cancel">Cancel</button>
+          <button class="btn btn-primary" type="submit" id="createSubmitBtn" data-i18n="home.createSubmit">Create album →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

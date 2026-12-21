@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.editorTitle">Album Editor · Memento</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Special+Elite&family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+  <link rel="stylesheet" href="css/export.css" />
+  <link rel="stylesheet" href="css/i18n.css" />
+  <script src="js/i18n.js"></script>
+</head>
+<body class="editor-body" data-theme="vintage">
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="editor-topbar">
+    <div class="topbar-group topbar-left">
+      <a class="btn btn-quiet back-btn" href="index.html" data-i18n-title="editor.backTitle" title="Back to all albums">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <span data-i18n="editor.backLabel">My Albums</span>
+      </a>
+      <div class="topbar-divider" aria-hidden="true"></div>
+      <div class="topbar-title-wrap">
+        <h1 class="topbar-album-title" id="topAlbumTitle">Album</h1>
+        <span class="save-state" id="saveState" data-state="saved">
+          <span class="save-dot"></span><span class="save-text" id="saveText" data-i18n="editor.saveSaved">All changes saved</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="topbar-group topbar-right">
+      <button class="icon-btn panel-toggle" id="toggleLeftBtn" type="button" data-i18n-aria-label="editor.toggleLeftAria" data-i18n-title="editor.toggleLeftTitle" aria-label="Toggle tools panel" title="Pages, text, photos & stickers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>
+      </button>
+      <button class="btn btn-primary btn-sm add-page-top" id="addPageTopBtn" type="button" data-i18n-aria-label="editor.addPageTitle" data-i18n-title="editor.addPageTitle" aria-label="Add a new page" title="Add a new page">
+        <span class="add-page-plus" aria-hidden="true">＋</span><span class="add-page-label" data-i18n="editor.addPage">Add Page</span>
+      </button>
+      <button class="icon-btn panel-toggle" id="toggleRightBtn" type="button" data-i18n-aria-label="editor.toggleRightAria" data-i18n-title="editor.toggleRightTitle" aria-label="Toggle album settings panel" title="Page & album settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+
+      <span class="lang-switch lang-switch-editor">
+        <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
+        <select data-lang-select data-i18n-aria-label="common.language" aria-label="Language">
+          <option value="en">English</option>
+          <option value="zh-CN">简体中文</option>
+        </select>
+      </span>
+
+      <div class="topbar-divider stage3-top-divider" aria-hidden="true"></div>
+
+      <a class="btn btn-quiet btn-sm stage3-top-read" id="readBookTopBtn" href="reader.html" data-i18n-title="editor.readTitle" title="Read the finished book">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v18H4.5A2.5 2.5 0 0 0 2 22.5z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v18h7.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>
+        <span class="stage3-btn-label" data-i18n="editor.readBook">Read book</span>
+      </a>
+      <button class="btn btn-primary btn-sm stage3-top-export" id="exportBookTopBtn" type="button" data-i18n-title="editor.exportTitle" title="Download as PDF or standalone HTML">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        <span class="stage3-btn-label" data-i18n="editor.export">Export</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= EDITOR SHELL ================= -->
+  <div class="editor-shell" id="editorShell">
+
+    <!-- ========== LEFT PANEL ========== -->
+    <aside class="side-panel left-panel" id="leftPanel" data-i18n-aria-label="editor.leftPanelAria" aria-label="Pages, text, photos and stickers">
+      <div class="panel-tabs panel-tabs-4" role="tablist" data-i18n-aria-label="editor.tabListAria" aria-label="Editor panels">
+        <button class="panel-tab is-active" type="button" role="tab" data-tab="pages" id="tab-pages" aria-selected="true" data-i18n="tab.pages">Pages</button>
+        <button class="panel-tab" type="button" role="tab" data-tab="text" id="tab-text" aria-selected="false" data-i18n="tab.text">Text</button>
+        <button class="panel-tab" type="button" role="tab" data-tab="photos" id="tab-photos" aria-selected="false" data-i18n="tab.photos">Photos</button>
+        <button class="panel-tab" type="button" role="tab" data-tab="stickers" id="tab-stickers" aria-selected="false" data-i18n="tab.stickers">Stickers</button>
+      </div>
+
+      <!-- Pages + layers -->
+      <div class="tab-pane is-active pages-pane" data-pane="pages" role="tabpanel" aria-labelledby="tab-pages">
+        <div class="pane-toolbar">
+          <span class="pane-label" data-i18n="editor.yourPages">Your pages</span>
+          <button class="btn btn-primary btn-sm" id="addPageBtn" type="button" data-i18n="editor.newShort">＋ New</button>
+        </div>
+        <div class="page-list" id="pageList"></div>
+
+        <div class="layers-panel">
+          <div class="layers-head">
+            <span class="pane-label" data-i18n="editor.layersOnPage">Layers on this page</span>
+            <span class="layers-count" id="layersCount"></span>
+          </div>
+          <div class="layers-list" id="layersList"></div>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="tab-pane" data-pane="text" role="tabpanel" aria-labelledby="tab-text" hidden>
+        <div class="text-pane-wrap">
+          <p class="pane-hint" data-i18n="editor.textHint">Choose a style to drop it on the page, then double-click the words (or use the text box in the right panel) to make them yours.</p>
+          <div class="text-preset-grid" id="textPresetGrid"></div>
+        </div>
+      </div>
+
+      <!-- Photos -->
+      <div class="tab-pane" data-pane="photos" role="tabpanel" aria-labelledby="tab-photos" hidden>
+        <div class="photos-upload-zone">
+          <button class="btn btn-primary btn-block" id="uploadBtn" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+            <span data-i18n="editor.uploadPhotos">Upload photos</span>
+          </button>
+          <input type="file" id="fileInput" accept="image/*" multiple hidden />
+          <p class="pane-hint" data-i18n="editor.photosHint">Pick several at once. Then click any thumbnail to place it on the page — or drag photos straight onto the paper.</p>
+        </div>
+        <div class="photo-library" id="photoLibrary"></div>
+      </div>
+
+      <!-- Stickers -->
+      <div class="tab-pane" data-pane="stickers" role="tabpanel" aria-labelledby="tab-stickers" hidden>
+        <div class="stickers-wrap">
+          <div class="sticker-cats" id="stickerCats" role="tablist" data-i18n-aria-label="editor.stickerCatsAria" aria-label="Sticker categories"></div>
+          <div class="sticker-custom">
+            <input type="text" id="customStickerInput" maxlength="12" data-i18n-placeholder="editor.customStickerPlaceholder" placeholder="Type an emoji or a short word…" autocomplete="off" />
+            <button class="btn btn-primary btn-sm" id="addCustomStickerBtn" type="button" data-i18n="editor.add">Add</button>
+            <button class="btn btn-ghost btn-sm sticker-upload-btn" id="uploadStickerBtn" type="button" data-i18n-title="editor.uploadStickerTitle" data-i18n-aria-label="editor.uploadStickerAria" title="Upload your own picture sticker" aria-label="Upload custom picture sticker">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+            </button>
+            <input type="file" id="stickerFileInput" accept="image/*" hidden />
+          </div>
+          <div class="sticker-grid" id="stickerGrid"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="panel-backdrop" id="panelBackdrop" hidden></div>
+
+    <!-- ========== CENTER CANVAS ========== -->
+    <main class="canvas-wrap">
+      <div class="canvas-scroll" id="canvasScroll" data-theme="vintage">
+        <div class="page-frame" id="pageFrame">
+          <div class="page-scaler" id="pageScaler">
+            <section class="paper" id="paper" data-theme="vintage" data-i18n-aria-label="editor.paperAria" aria-label="Current scrapbook page">
+              <div class="paper-border-layer" id="paperBorder" aria-hidden="true"></div>
+              <div class="paper-rule" aria-hidden="true"></div>
+              <div class="paper-inner" id="paperInner"></div>
+              <div class="align-guides" id="alignGuides" aria-hidden="true">
+                <span class="guide-line guide-v" id="guideV"></span>
+                <span class="guide-line guide-h" id="guideH"></span>
+              </div>
+              <div class="page-empty-hint" id="emptyHint">
+                <span class="hint-icon">
+                  <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                </span>
+                <strong data-i18n="editor.blankTitle">This page is blank</strong>
+                <span data-i18n-html="editor.blankHintHtml">Add photos, text and stickers from the left panel,<br />then arrange them just the way you like.</span>
+              </div>
+              <div class="paper-grain" aria-hidden="true"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-footer">
+        <span class="page-indicator" id="pageIndicator"></span>
+        <span class="canvas-tip">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3"/><path d="M9 5l3-3 3 3"/><path d="M15 19l-3 3-3-3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg>
+          <span data-i18n="editor.canvasTip">Drag to arrange · handles resize &amp; rotate · double-click text to edit</span>
+        </span>
+      </div>
+    </main>
+
+    <!-- ========== RIGHT PANEL ========== -->
+    <aside class="side-panel right-panel" id="rightPanel" data-i18n-aria-label="editor.rightPanelAria" aria-label="Page and album settings">
+      <div class="right-scroll" id="rightScroll">
+
+        <!-- Contextual inspector for the selected page item -->
+        <section class="settings-block selected-block" id="selectedBlock">
+          <h2 class="settings-title" data-i18n="editor.selectedItem">Selected Item</h2>
+          <div class="selected-empty" id="selectedEmpty">
+            <span class="selected-empty-icon">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span data-i18n="editor.selectedEmpty">Click a photo, text or sticker on the page to move, resize, rotate or remove it.</span>
+          </div>
+          <div class="selected-controls" id="selectedControls" hidden>
+            <div class="inspector-toprow">
+              <span class="item-type-badge" id="itemTypeBadge">Photo</span>
+              <button class="lock-toggle" id="lockItemBtn" type="button" data-i18n-title="editor.lockItemTitle" data-i18n-aria-label="editor.lockItemAria" title="Lock this item" aria-label="Lock this item" aria-pressed="false">
+                <svg class="ic-unlock" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>
+                <svg class="ic-lock" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <span class="lock-label" data-i18n="editor.lock">Lock</span>
+              </button>
+            </div>
+
+            <!-- Text-only formatting -->
+            <div class="inspector-text" id="inspectorText" hidden>
+              <label class="field" for="itemTextInput">
+                <span data-i18n="editor.textContent">Text</span>
+                <textarea id="itemTextInput" rows="2" maxlength="500" data-i18n-placeholder="editor.textPlaceholder" placeholder="Write your memory…"></textarea>
+              </label>
+              <label class="field" for="textFontSelect">
+                <span data-i18n="editor.fontFamily">Font family</span>
+                <select id="textFontSelect"></select>
+              </label>
+              <label class="field slider-field" for="textSizeInput">
+                <span><span data-i18n="editor.fontSize">Font size</span> <b id="textSizeValue">30</b></span>
+                <input type="range" id="textSizeInput" min="12" max="96" step="1" value="30" />
+              </label>
+              <div class="format-row">
+                <div class="format-btns" role="group" data-i18n-aria-label="editor.boldItalicAria" aria-label="Bold and italic">
+                  <button class="fmt-btn" id="textBoldBtn" type="button" data-i18n-title="editor.boldTitle" title="Bold" aria-pressed="false"><b>B</b></button>
+                  <button class="fmt-btn" id="textItalicBtn" type="button" data-i18n-title="editor.italicTitle" title="Italic" aria-pressed="false"><i>I</i></button>
+                </div>
+                <div class="align-seg" id="textAlignSeg" role="group" data-i18n-aria-label="editor.alignGroupAria" aria-label="Text alignment">
+                  <button class="align-btn" type="button" data-align="left" data-i18n-title="editor.alignLeftTitle" data-i18n-aria-label="editor.alignLeftTitle" title="Align left" aria-label="Align left">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
+                  </button>
+                  <button class="align-btn" type="button" data-align="center" data-i18n-title="editor.alignCenterTitle" data-i18n-aria-label="editor.alignCenterTitle" title="Center" aria-label="Center">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M7 12h10M5 17h14"/></svg>
+                  </button>
+                  <button class="align-btn" type="button" data-align="right" data-i18n-title="editor.alignRightTitle" data-i18n-aria-label="editor.alignRightTitle" title="Align right" aria-label="Align right">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M10 12h10M7 17h13"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="text-color-field">
+                <span class="control-label" data-i18n="editor.textColor">Text color</span>
+                <div class="text-swatches" id="textSwatches" role="radiogroup" data-i18n-aria-label="editor.textColorAria" aria-label="Text color"></div>
+                <label class="mini-color-wrap">
+                  <input type="color" id="textColorInput" value="#48331c" data-i18n-aria-label="editor.customTextColor" aria-label="Custom text color" />
+                  <span class="color-hex" id="textColorHex">#48331C</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Shared size (photo width / sticker size) -->
+            <label class="field slider-field" for="itemSizeInput" id="sizeField">
+              <span id="sizeLabel"><span id="sizeLabelText" data-i18n="editor.width">Width</span> <b id="sizeValue">320</b></span>
+              <input type="range" id="itemSizeInput" min="120" max="560" step="2" value="320" />
+            </label>
+
+            <label class="field slider-field" for="itemRotInput">
+              <span><span data-i18n="editor.rotation">Rotation</span> <b id="rotValue">0°</b></span>
+              <input type="range" id="itemRotInput" min="-180" max="180" step="1" value="0" />
+            </label>
+
+            <div class="layer-row" role="group" data-i18n-aria-label="editor.layerOrderAria" aria-label="Layer ordering">
+              <button class="layer-btn" id="bringFrontBtn" type="button" data-i18n-title="editor.bringFrontTitle" data-i18n-aria-label="editor.bringFrontTitle" title="Bring to front" aria-label="Bring to front">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/><path d="M4 21h16"/></svg>
+              </button>
+              <button class="layer-btn" id="layerForwardBtn" type="button" data-i18n-title="editor.moveForwardTitle" data-i18n-aria-label="editor.moveForwardTitle" title="Move forward" aria-label="Move forward">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M6 10l6-6 6 6"/><path d="M5 20h14"/></svg>
+              </button>
+              <button class="layer-btn" id="layerBackwardBtn" type="button" data-i18n-title="editor.moveBackwardTitle" data-i18n-aria-label="editor.moveBackwardTitle" title="Move backward" aria-label="Move backward">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M5 20h14"/></svg>
+              </button>
+              <button class="layer-btn" id="sendBackBtn" type="button" data-i18n-title="editor.sendBackTitle" data-i18n-aria-label="editor.sendBackTitle" title="Send to back" aria-label="Send to back">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12l7 7 7-7"/><path d="M4 3h16"/></svg>
+              </button>
+            </div>
+            <button class="btn btn-danger btn-block btn-sm" id="deleteItemBtn" type="button" data-i18n="editor.deleteItem">Delete this item</button>
+          </div>
+        </section>
+
+        <!-- Per-page style -->
+        <section class="settings-block" id="pageStyleBlock">
+          <h2 class="settings-title" data-i18n="editor.thisPageStyle">This Page Style</h2>
+
+          <span class="control-label" data-i18n="editor.decorationPresets">Decoration presets</span>
+          <div class="preset-row" id="pagePresetRow"></div>
+
+          <span class="control-label" data-i18n="editor.paperTexture">Paper texture</span>
+          <div class="paper-grid" id="paperGrid" role="radiogroup" data-i18n-aria-label="editor.paperGroupAria" aria-label="Page paper texture"></div>
+
+          <span class="control-label" data-i18n="editor.borderStyle">Decorative border</span>
+          <div class="border-row" id="borderRow" role="radiogroup" data-i18n-aria-label="editor.borderAria" aria-label="Page border style"></div>
+
+          <label class="color-field border-color-field" id="borderColorField" for="borderColorInput" hidden>
+            <span data-i18n="editor.borderColor">Border color</span>
+            <span class="color-input-wrap">
+              <input type="color" id="borderColorInput" value="#9c5a26" />
+              <span class="color-hex" id="borderColorHex">#9C5A26</span>
+            </span>
+          </label>
+        </section>
+
+        <section class="settings-block">
+          <h2 class="settings-title" data-i18n="editor.visualTheme">Visual Theme</h2>
+          <div class="theme-picker vertical" id="editorThemePicker" role="radiogroup" data-i18n-aria-label="editor.themeAria" aria-label="Album theme"></div>
+          <p class="theme-note" id="themeNote"></p>
+        </section>
+
+        <section class="settings-block">
+          <h2 class="settings-title" data-i18n="editor.albumCover">Album Cover</h2>
+          <div class="cover-preview cover-surface" id="coverPreview" data-theme="vintage">
+            <span class="cover-title-text" id="coverTitleText">Album title</span>
+          </div>
+          <div class="cover-buttons">
+            <button class="btn btn-ghost btn-sm" id="coverUploadBtn" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <span data-i18n="editor.coverImage">Cover image</span>
+            </button>
+            <input type="file" id="coverInput" accept="image/*" hidden />
+            <button class="btn btn-quiet btn-sm" id="coverRemoveBtn" type="button" hidden data-i18n="editor.removeImage">Remove image</button>
+          </div>
+          <div class="swatch-row" id="coverSwatches" role="radiogroup" data-i18n-aria-label="editor.coverColorsAria" aria-label="Cover background color"></div>
+          <label class="color-field" for="coverColorInput">
+            <span data-i18n="editor.customColor">Custom color</span>
+            <span class="color-input-wrap">
+              <input type="color" id="coverColorInput" value="#e3cfa3" />
+              <span class="color-hex" id="coverColorHex">#E3CFA3</span>
+            </span>
+          </label>
+        </section>
+
+        <section class="settings-block settings-block-last">
+          <h2 class="settings-title" data-i18n="editor.albumDetails">Album Details</h2>
+          <label class="field" for="detailTitleInput">
+            <span data-i18n="editor.detailTitle">Title</span>
+            <input id="detailTitleInput" type="text" maxlength="60" data-i18n-placeholder="editor.titlePlaceholderShort" placeholder="Album title" />
+          </label>
+          <label class="field" for="detailDescInput">
+            <span data-i18n="editor.detailDescription">Description</span>
+            <textarea id="detailDescInput" rows="3" maxlength="140" data-i18n-placeholder="home.descPlaceholder" placeholder="What will this album hold?"></textarea>
+          </label>
+        </section>
+
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= NOT FOUND ================= -->
+  <div class="editor-missing" id="editorMissing" hidden>
+    <div class="missing-card">
+      <div class="missing-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="58" height="58">
+          <path d="M14 20.5c0-2.2 1.8-4 4-4 5.2 0 9 1.6 14 5.2 5-3.6 8.8-5.2 14-5.2 2.2 0 4 1.8 4 4V45c0 2.2-1.8 4-4 4-5.2 0-9-1.6-14-5.2-5 3.6-8.8 5.2-14 5.2-2.2 0-4-1.8-4-4z" fill="#d98a63"/>
+          <path d="M26 30l12 12M38 30L26 42" stroke="#fff7ec" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 data-i18n="editor.missingTitle">We can't find that album</h2>
+      <p data-i18n="editor.missingP">It may have been deleted, or the link might be incomplete. Your other albums are safe at home.</p>
+      <a class="btn btn-primary btn-lg" href="index.html" data-i18n="common.backToAlbums">Back to My Albums</a>
+    </div>
+  </div>
+
+  <!-- Stage 3 export dialog mounts here -->
+  <div id="exportModalRoot"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/catalogs.js"></script>
+  <script src="js/editor.js"></script>
+
+  <!-- Stage 3: shared read-only renderer, reader template and exporters -->
+  <script src="js/book-styles.js"></script>
+  <script src="js/book-render.js"></script>
+  <script src="js/export-template.js"></script>
+  <script src="js/pdf-export.js"></script>
+  <script src="js/html-export.js"></script>
+  <script src="js/export-dialog.js"></script>
+  <script src="js/stage3-entry.js"></script>
+</body>
+</html>

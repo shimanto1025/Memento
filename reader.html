@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title data-i18n="meta.readerTitle">Read · Memento</title>
+  <meta name="description" content="Read your finished Memento scrapbook as a beautiful memory book." data-i18n-content="meta.readerDescription" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Caveat:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Special+Elite&family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/reader.css" />
+  <link rel="stylesheet" href="css/export.css" />
+  <link rel="stylesheet" href="css/i18n.css" />
+  <script src="js/i18n.js"></script>
+</head>
+<body class="reader-body" data-theme="vintage">
+  <div class="reader-app" id="readerRoot" data-phase="loading" data-mode="spread">
+
+    <header class="reader-topbar">
+      <div class="reader-topbar-inner">
+        <a class="reader-home" href="index.html" id="readerHomeBtn" data-i18n-aria-label="reader.homeAria" aria-label="Back to all albums">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          <span class="reader-home-label" data-i18n="reader.homeLabel">My Albums</span>
+        </a>
+        <span class="reader-topbar-divider" aria-hidden="true"></span>
+        <div class="reader-title-wrap">
+          <h1 class="reader-album-title" id="readerAlbumTitle" data-i18n="reader.opening">Opening your book…</h1>
+          <span class="reader-album-sub" id="readerAlbumSub" data-i18n="reader.topSub">Memento · Memory Book</span>
+        </div>
+        <div class="reader-top-actions">
+          <a class="reader-btn reader-btn-ghost" id="readerEditBtn" href="editor.html" data-i18n-aria-label="reader.edit" aria-label="Edit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span class="reader-btn-label" data-i18n="reader.edit">Edit</span>
+          </a>
+          <button class="reader-btn reader-btn-primary" id="readerExportBtn" type="button" aria-haspopup="dialog" data-i18n-aria-label="reader.export" aria-label="Export">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" />
+            </svg>
+            <span class="reader-btn-label" data-i18n="reader.export">Export</span>
+          </button>
+          <span class="lang-switch lang-switch-reader">
+            <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>
+            <select data-lang-select data-i18n-aria-label="common.language" aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh-CN">简体中文</option>
+            </select>
+          </span>
+          <button class="reader-icon-btn" id="readerFsBtn" type="button" data-i18n-title="reader.fsTitle" data-i18n-aria-label="reader.fsAria" title="Fullscreen reading" aria-label="Toggle fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+              <path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="reader-stage" id="readerStage">
+
+      <div class="reader-loading" id="readerLoading">
+        <span class="reader-spinner" aria-hidden="true"></span>
+        <span data-i18n="reader.loading">Opening your memory book…</span>
+      </div>
+
+      <div class="reader-missing" id="readerMissing" hidden>
+        <div class="reader-missing-mark" aria-hidden="true">📔</div>
+        <h2 data-i18n="reader.missingTitle">This book could not be found</h2>
+        <p data-i18n="reader.missingP">It may have been deleted, or this browser's local storage is unavailable. Your albums live only on this device.</p>
+        <a class="reader-btn reader-btn-primary" href="index.html" style="text-decoration:none" data-i18n="common.backToAlbums">Back to My Albums</a>
+      </div>
+
+      <!-- Front cover -->
+      <section class="cover-stage" id="coverStage" hidden data-i18n-aria-label="reader.coverAria" aria-label="Book cover">
+        <div class="cover-book-wrap">
+          <div class="closed-book" id="closedBook">
+            <div class="cb-pages" aria-hidden="true"></div>
+            <div class="cb-cover" id="frontCover">
+              <span class="cb-frame" aria-hidden="true"></span>
+              <div class="cb-inner">
+                <div class="cb-kicker" data-i18n="reader.coverKicker">A Memory Book</div>
+                <h2 class="cb-title" id="coverTitle">My Scrapbook</h2>
+                <div class="cb-rule" aria-hidden="true"></div>
+                <p class="cb-sub" id="coverSub"></p>
+              </div>
+              <span class="cb-spine" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <div class="cover-actions">
+          <button class="reader-btn reader-btn-primary" id="openBookBtn" type="button" style="padding:13px 30px;font-size:15px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v20H4.5A2.5 2.5 0 0 0 2 19.5Z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v20h7.5a2.5 2.5 0 0 1 2.5-2.5Z"/>
+            </svg>
+            <span data-i18n="reader.openBook">Open book</span>
+          </button>
+          <a class="reader-btn reader-btn-ghost" id="coverEditBtn" href="editor.html" style="padding:13px 24px;font-size:15px;text-decoration:none" data-i18n="reader.continueEditing">Continue editing</a>
+        </div>
+        <p class="cover-hint" data-i18n-html="reader.coverHintHtml">or press <kbd>→</kbd> to open</p>
+      </section>
+
+      <!-- Open book -->
+      <section class="book-stage" id="bookStage" hidden data-i18n-aria-label="reader.stageAria" aria-label="Book pages">
+        <button class="edge-nav edge-prev" id="edgePrev" type="button" data-i18n-aria-label="reader.prevPage" aria-label="Previous page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <div class="book-viewport" id="bookViewport">
+          <div class="book-scale" id="bookScale">
+            <div class="book-design" id="bookDesign">
+              <div class="book" id="book">
+                <div class="book-spread" id="bookSpread">
+                  <div class="page-slot page-left" id="leftSlot"></div>
+                  <div class="spread-spine" aria-hidden="true"></div>
+                  <div class="page-slot page-right" id="rightSlot"></div>
+                </div>
+                <div class="turn-layer" id="turnLayer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="edge-nav edge-next" id="edgeNext" type="button" data-i18n-aria-label="reader.nextPage" aria-label="Next page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </section>
+
+      <!-- Back cover -->
+      <section class="back-stage" id="backStage" hidden data-i18n-aria-label="reader.backAria" aria-label="Back cover">
+        <div class="closed-book">
+          <div class="cb-pages" aria-hidden="true"></div>
+          <div class="cb-cover" id="backCover">
+            <span class="cb-frame" aria-hidden="true"></span>
+            <div class="cb-inner">
+              <div class="cb-kicker" data-i18n="reader.backKicker">The End</div>
+              <h2 class="cb-title" style="font-size:clamp(22px,2.6vw,36px)" id="backTitle">Thank you for the memories</h2>
+              <div class="cb-rule" aria-hidden="true"></div>
+              <p class="cb-sub" id="backSub"></p>
+            </div>
+            <span class="cb-spine" aria-hidden="true"></span>
+          </div>
+        </div>
+        <p class="back-cover-note" data-i18n="reader.backNote">Every memory, kept in one beautiful place.</p>
+        <div class="cover-actions">
+          <button class="reader-btn reader-btn-primary" id="readAgainBtn" type="button" style="padding:13px 28px;font-size:15px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+            </svg>
+            <span data-i18n="reader.readAgain">Read again</span>
+          </button>
+          <button class="reader-btn reader-btn-ghost" id="backEditBtn" type="button" style="padding:13px 24px;font-size:15px;" data-i18n="reader.continueEditing">Continue editing</button>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="reader-keyhint" id="readerKeyhint" aria-hidden="true">
+      <span data-i18n-html="reader.keyHint1Html"><kbd>←</kbd><kbd>→</kbd> turn pages</span>
+      <span data-i18n-html="reader.keyHint2Html"><kbd>Home</kbd><kbd>End</kbd> first / last</span>
+    </div>
+
+    <nav class="reader-nav" id="readerNav" data-i18n-aria-label="reader.navAria" aria-label="Page navigation">
+      <button class="nav-btn" id="firstBtn" type="button" data-i18n-title="reader.firstTitle" data-i18n-aria-label="reader.firstAria" title="First page (Home)" aria-label="First page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20L9 12l10-8v16Z"/><path d="M5 19V5"/></svg>
+      </button>
+      <button class="nav-btn nav-step" id="prevBtn" type="button" data-i18n-title="reader.prevTitle" data-i18n-aria-label="reader.prevPage" title="Previous page (Left arrow)" aria-label="Previous page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="reader-indicator" id="pageIndicator" aria-live="polite">
+        <span id="indicatorMain"></span>
+        <span class="ri-sub" id="indicatorSub" data-i18n="reader.indicatorSub">Memento</span>
+      </div>
+      <button class="nav-btn nav-step" id="nextBtn" type="button" data-i18n-title="reader.nextTitle" data-i18n-aria-label="reader.nextPage" title="Next page (Right arrow)" aria-label="Next page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="nav-btn" id="lastBtn" type="button" data-i18n-title="reader.lastTitle" data-i18n-aria-label="reader.lastAria" title="Last page (End)" aria-label="Last page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8V4Z"/><path d="M19 5v14"/></svg>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Export dialog mount point -->
+  <div id="exportModalRoot"></div>
+
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/catalogs.js"></script>
+  <script src="js/book-styles.js"></script>
+  <script src="js/book-render.js"></script>
+  <script src="js/export-template.js"></script>
+  <script src="js/pdf-export.js"></script>
+  <script src="js/html-export.js"></script>
+  <script src="js/export-dialog.js"></script>
+  <script src="js/reader.js"></script>
+</body>
+</html>

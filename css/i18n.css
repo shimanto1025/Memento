@@ -1,0 +1,204 @@
+/* ============================================================
+ * Memento — bilingual enhancement (EN / 简体中文)
+ * Language switcher + Chinese typographic fallbacks.
+ * Loaded last on every page so it can harmonize the switcher
+ * with each header without altering existing components.
+ * ============================================================ */
+
+/* ---------------- Language switcher ---------------- */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 30px 0 12px;
+  margin: 0;
+  flex: none;
+  border-radius: var(--radius-pill, 999px);
+  border: 1.5px solid var(--line-strong, #d9c6a6);
+  background: var(--card, #fffdf7);
+  color: var(--ink-soft, #806f5c);
+  font-family: var(--font-body, "Nunito", system-ui, sans-serif);
+  transition: border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease,
+    background-color 0.16s ease, transform 0.16s ease;
+}
+.lang-switch:hover {
+  color: var(--accent-dark, #a8522d);
+  border-color: var(--accent, #c4693f);
+}
+.lang-switch:focus-within {
+  border-color: var(--accent, #c4693f);
+  box-shadow: 0 0 0 3px rgba(196, 105, 63, 0.18);
+}
+.lang-switch .lang-globe {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  opacity: 0.9;
+}
+.lang-switch select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: 0;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  color: inherit;
+  max-width: 118px;
+}
+.lang-switch select:focus { outline: none; }
+.lang-switch option {
+  color: var(--ink, #3d3126);
+  background: #fffdf7;
+  font-weight: 700;
+}
+.lang-switch::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-68%) rotate(45deg);
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* Home header sits on the translucent cream bar */
+.site-nav .lang-switch { height: 38px; }
+
+/* Editor top bar: compact quiet control */
+.topbar-right .lang-switch {
+  height: 36px;
+  padding-left: 11px;
+  background: rgba(255, 253, 247, 0.7);
+}
+
+/* Reader top bar: match the pill ghost buttons */
+.reader-top-actions .lang-switch {
+  height: 39px;
+  border-color: #ddc9a8;
+  background: #fffdf7;
+  color: #6b5236;
+  box-shadow: 0 2px 6px rgba(84, 58, 30, 0.08);
+}
+.reader-top-actions .lang-switch:hover {
+  background: #fdf4e6;
+  border-color: #c9a878;
+}
+
+/* ---------------- Chinese typography ----------------
+ * Latin display faces do not contain CJK glyphs; append
+ * polished system CJK stacks so Chinese chrome renders in
+ * the same warm, readable voice. Book canvas text keeps its
+ * own inline stacks and per-item user styling untouched. */
+html[lang="zh-CN"] {
+  --font-body: "Nunito", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+    system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC",
+    "Songti SC", serif;
+  --font-round: "Quicksand", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-min: "Inter", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+html[lang="zh-CN"] body {
+  letter-spacing: 0.01em;
+}
+/* Chinese labels are usually shorter, but keep controls from
+ * clipping when a translation runs long. */
+html[lang="zh-CN"] .btn,
+html[lang="zh-CN"] .reader-btn,
+html[lang="zh-CN"] .nav-link {
+  letter-spacing: 0.02em;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 900px) {
+  .lang-switch { height: 36px; padding-right: 28px; }
+  .reader-top-actions .lang-switch { height: 37px; }
+}
+@media (max-width: 640px) {
+  .lang-switch {
+    gap: 4px;
+    padding: 0 24px 0 10px;
+    height: 34px;
+  }
+  .lang-switch .lang-globe { display: none; }
+  .lang-switch select { font-size: 12.5px; max-width: 96px; }
+  .lang-switch::after { right: 9px; width: 6px; height: 6px; }
+  .topbar-right .lang-switch { height: 34px; }
+  .reader-top-actions .lang-switch { height: 35px; }
+
+  /* The home header originally carried brand + one CTA; the switcher
+     adds a third element, so tighten that row to keep every control
+     on-screen without changing the visual language. */
+  .site-header .header-inner { padding: 12px 14px; gap: 10px; }
+  .site-header .brand { gap: 8px; min-width: 0; }
+  .site-header .brand-mark { width: 36px; height: 36px; border-radius: 11px; }
+  .site-header .brand-name { font-size: 21px; }
+  .site-header .site-nav { gap: 9px; min-width: 0; }
+  .site-header .site-nav .lang-switch {
+    height: 33px;
+    padding: 0 23px 0 10px;
+    flex: none;
+  }
+  .site-header .site-nav .lang-switch select { font-size: 12px; max-width: 80px; }
+  .site-header #navCreateBtn {
+    padding: 9px 14px;
+    font-size: 13px;
+    gap: 6px;
+    white-space: nowrap;
+    flex: none;
+  }
+}
+@media (max-width: 380px) {
+  .lang-switch select { max-width: 84px; }
+  .site-header .header-inner { padding: 11px 12px; gap: 8px; }
+  .site-header .brand { gap: 7px; }
+  .site-header .brand-mark { width: 33px; height: 33px; border-radius: 10px; }
+  .site-header .brand-name { font-size: 19px; }
+  .site-header .site-nav { gap: 7px; }
+  .site-header .site-nav .lang-switch { height: 32px; padding: 0 21px 0 9px; }
+  .site-header .site-nav .lang-switch select { font-size: 11.5px; max-width: 72px; }
+  .site-header #navCreateBtn { padding: 8px 12px; font-size: 12.5px; }
+}
+@media (max-width: 340px) {
+  /* Very narrow devices: keep the logo mark, full switcher and CTA. */
+  .site-header .brand-name { display: none; }
+  .site-header .brand-mark { width: 32px; height: 32px; }
+  .site-header #navCreateBtn { padding: 8px 11px; }
+
+  /* Reader bar gains the same switch; compact the row and let the
+     Export action collapse to its icon (Edit already does below 760px)
+     so the fullscreen button remains on-screen. Localized aria-labels
+     preserve the accessible button names. */
+  .reader-topbar { padding: 8px 8px 0; }
+  .reader-topbar-inner { gap: 7px; padding: 7px 8px 7px 9px; }
+  .reader-top-actions { gap: 5px; }
+  .reader-btn#readerExportBtn {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    gap: 0;
+    border-radius: 50%;
+  }
+  .reader-btn#readerExportBtn .reader-btn-label { display: none; }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch,
+  .lang-switch * { transition: none !important; }
+}
