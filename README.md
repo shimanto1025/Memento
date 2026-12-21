@@ -59,7 +59,7 @@ Clone the repository (replace the example URL with your own GitHub repository
 URL):
 
 ```bash
-git clone https://github.com/your-username/memento.git
+git https://github.com/shimanto1025/Memento
 cd memento
 ```
 
